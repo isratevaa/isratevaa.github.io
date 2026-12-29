@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israt Eva portfolio</title>
+<meta name="claude:search" content="A one-page animated personal portfolio for an e-commerce and Shopify ecosystem PR, partnerships and technical support professional. Dark page with a lavender to peach gradient, a 3D particle globe, a loading counter, count-up stats, a spinning ring of Shopify apps, side-scrolling work cards, partner marquees, a career timeline and contact. Like a creative developer portfolio or online CV.">
+<meta name="description" content="Israt Eva: E-commerce & Shopify Ecosystem PR & Partnerships. Partnership Manager & Sr. Technical Support Engineer. Connecting apps, agencies & creators.">
+<meta name="theme-color" content="#07070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070b;--card:#100f16;--line:#ffffff1a;--ink:#f6f2f8;--mute:#a9a2b3;
+--lav:#c7a6ff;--pink:#f2a7cf;--peach:#ffc79e;--grad:linear-gradient(100deg,var(--lav),var(--pink) 50%,var(--peach))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body.loading{overflow:hidden}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.02;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(38px,6vw,76px);font-weight:900;margin-bottom:14px}
+h3{font-size:22px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px;max-width:64ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{position:relative;padding-block:clamp(64px,9vw,130px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.lede{color:var(--mute);font-size:clamp(17px,1.6vw,20px);margin-bottom:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--grad)}
+
+#pre{position:fixed;inset:0;z-index:100;background:#07070b;display:grid;place-items:center;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#pre.done{transform:translateY(-100%)}
+#pre .n{font:900 clamp(80px,18vw,220px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em}
+#pre .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--grad)}
+#pre .t{position:absolute;bottom:28px;left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+
+.cur,.cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;display:none}
+.cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
+.cur2{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid #c7a6ffaa;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cur2.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#f2a7cf22;border-color:#f2a7cf}
+@media(hover:hover) and (pointer:fine){.cur,.cur2{display:block}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:60}
+
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.2}
+.aurora i:nth-child(1){background:radial-gradient(circle,#8b5cf6 0,transparent 60%);left:-25vmax;top:-30vmax;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,#f472b6 0,transparent 60%);right:-30vmax;top:20vmax;animation:drift 26s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){background:radial-gradient(circle,#fb923c 0,transparent 60%);left:10vmax;bottom:-40vmax;opacity:.12;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-radius:999px;background:#0d0c12b3;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);width:min(960px,calc(100% - 24px))}
+nav b{font:800 18px "Inter Tight",sans-serif;margin-right:auto}
+nav .links{display:flex;gap:2px}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14px;color:var(--mute);transition:color .2s,background .2s}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:#ffffff12;outline:none}
+@media(max-width:860px){nav .links{display:none}}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--grad);color:#170d1a;background-size:200% 100%;transition:background-position .5s}
+.pill:hover{background-position:100% 0}
+.pill.ghost{background:#ffffff0d;color:var(--ink);border:1px solid var(--line)}
+.pill:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;position:relative;overflow:hidden}
+#globe{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{z-index:1;width:100%;pointer-events:none}
+.hero .wrap a{pointer-events:auto}
+.hero .hi{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin-bottom:12px}
+.hero h1{font-size:clamp(64px,13vw,184px);font-weight:900;letter-spacing:-.05em;line-height:.9;margin-bottom:24px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em}
+.js .hero h1 .c{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+body.in .hero h1 .c{transform:none}
+.hero h1 .c.g{background-image:linear-gradient(100deg,var(--lav),var(--pink),var(--peach));background-size:300% 100%}
+.hero .role{font:600 clamp(20px,2.4vw,30px)/1.25 "Inter Tight",sans-serif;max-width:900px}
+.hero .sub{color:var(--mute);font-size:clamp(17px,1.8vw,21px);margin-top:10px}
+#rw{display:inline-block;font-weight:600;transition:opacity .35s,transform .35s,filter .35s}
+#rw.out{opacity:0;transform:translateY(-10px);filter:blur(6px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity .9s .5s,transform .9s .5s}
+body.in .fade{opacity:1;transform:none}
+.scrollhint{position:absolute;bottom:26px;left:50%;margin-left:-13px;z-index:1;width:26px;height:42px;border:1.5px solid #ffffff55;border-radius:20px}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--pink);animation:sh 1.6s infinite}
+@keyframes sh{to{transform:translateY(14px);opacity:0}}
+
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(22px,3vw,36px);border-radius:32px;background:radial-gradient(120% 140% at 100% 100%,#3b1d3a99,transparent 55%),radial-gradient(100% 120% at 0 100%,#2a1d4aaa,transparent 55%),#0c0b10;border:1px solid var(--line)}
+.av{width:clamp(100px,14vw,176px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--lav),var(--pink),var(--peach),var(--lav));animation:spin 8s linear infinite}
+.av div{width:100%;height:100%;border-radius:50%;background:#0c0b10;display:grid;place-items:center;animation:spin 8s linear infinite reverse;font:900 clamp(36px,5vw,62px)/1 "Inter Tight",sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pcard h3{font-size:clamp(34px,5vw,62px);font-weight:900;margin-bottom:6px}
+.pcard .s{color:var(--mute);font-size:clamp(15px,1.6vw,19px);margin-bottom:18px}
+.pcard .s b{color:var(--ink);font-weight:500}
+.facts{display:flex;flex-wrap:wrap}
+.facts div{padding:0 clamp(14px,2.4vw,30px);border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0;border-left:0}
+.facts strong{display:block;font:800 clamp(22px,2.8vw,34px)/1.1 "Inter Tight",sans-serif}
+.facts span{font-size:13px;color:var(--mute)}
+.rail{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:999px;border:1px solid var(--line);background:#ffffff08}
+.rail a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;transition:background .2s,color .2s}
+.rail a:hover,.rail a:focus-visible{background:var(--grad);color:#170d1a;outline:none}
+.rail svg,.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:720px){.pcard{grid-template-columns:auto minmax(0,1fr)}.rail{grid-column:1/-1;flex-direction:row;justify-content:center}.facts div{padding:6px 16px 6px 0;border:0}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stat{padding:30px 22px 30px 0;border-bottom:1px solid var(--line)}
+.stat:not(:nth-child(4n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.stat b{display:block;font:900 clamp(44px,6vw,88px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin-bottom:10px}
+.stat span{color:var(--mute);font-size:15px;display:block;max-width:26ch}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:not(:nth-child(4n+1)){padding-left:0;border-left:0}.stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}}
+
+.mq{padding-block:16px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:mq 50s linear infinite}
+.track.rev{animation-direction:reverse;animation-duration:60s}
+.mq:hover .track{animation-play-state:paused}
+.track span{font:800 clamp(26px,3.6vw,48px)/1 "Inter Tight",sans-serif;color:#ffffff38;padding:0 24px;white-space:nowrap;display:flex;align-items:center;gap:48px;transition:color .3s}
+.track span:hover{color:var(--ink)}
+.track.rev span{color:transparent;-webkit-text-stroke:1px #ffffff45}
+.track span::after{content:"✦";font-size:18px;color:var(--pink);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.ringwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.scene{height:460px;perspective:1100px;display:grid;place-items:center;position:relative}
+.ring{position:relative;width:190px;height:150px;transform-style:preserve-3d;animation:ring 28s linear infinite}
+.scene:hover .ring{animation-play-state:paused}
+@keyframes ring{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(-360deg)}}
+.app{position:absolute;inset:0;border-radius:22px;padding:18px;background:linear-gradient(160deg,#1d1a27,#0f0e14);border:1px solid #ffffff26;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px #0008;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.app img{width:48px;height:48px;border-radius:12px}
+.app i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 17px "Inter Tight",sans-serif;color:#170d1a;background:var(--grad)}
+.app b{font:700 17px/1.15 "Inter Tight",sans-serif}
+.app small{color:var(--mute);font-size:13px}
+.scene::after{content:"";position:absolute;bottom:10px;left:15%;right:15%;height:50px;border-radius:50%;background:radial-gradient(#c7a6ff40,transparent 70%)}
+.applist img{width:26px;height:26px;border-radius:7px}
+.applist{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.applist span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-size:14px;background:#ffffff08}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;color:var(--mute)}
+.checks li::before{content:"✓";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--grad);color:#170d1a;font-size:13px;font-weight:800;display:grid;place-items:center}
+@media(max-width:900px){.ringwrap{grid-template-columns:minmax(0,1fr)}.scene{height:360px}.ring{width:150px;height:124px}}
+
+.hz{position:relative}
+.hz .pin{padding:110px 0 40px max(5vw,16px)}
+.hz .rail2{display:flex;gap:22px;padding:6px 6vw 22px 2px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c7a6ff55 transparent;cursor:grab}
+.hz .rail2.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.hz .rail2.drag *{user-select:none}
+.hz .rail2::-webkit-scrollbar{height:6px}.hz .rail2::-webkit-scrollbar-thumb{background:#c7a6ff55;border-radius:9px}
+.hz .rail2 .wk{scroll-snap-align:start}
+.hz .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.harrows{display:flex;gap:10px;flex:none}.harrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffff0a;color:var(--ink);font-size:20px;cursor:pointer;transition:all .25s}.harrows button:hover{background:var(--grad);color:#170d1a;border-color:transparent}.harrows button:disabled{opacity:.3;pointer-events:none}.harrows button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.wk{flex:none;width:min(480px,80vw);min-height:400px;border-radius:26px;padding:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.wk .k{font-size:13.5px;font-weight:600;margin-bottom:8px}
+.wk h3{font-size:clamp(24px,2.4vw,30px);font-weight:800}
+.wk p{color:var(--mute)}
+.wk .num{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 14px}
+.wk .num b{display:block;font:900 34px/1 "Inter Tight",sans-serif}
+.wk .num span{font-size:13px;color:var(--mute)}
+.logos{display:flex;flex-wrap:wrap;gap:10px}.logos span{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:14px;background:#ffffff08}.logos img{width:28px;height:28px;border-radius:8px;margin:0;border:0}
+.wk img{border-radius:14px;border:1px solid var(--line);margin-top:auto;transition:transform .6s;min-height:0;object-fit:cover;max-height:42svh;width:auto;align-self:flex-start}
+.wk:hover img{transform:scale(1.04)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;background:#ffffff08}
+.more{display:inline-flex;margin-top:auto;padding-top:12px;font-weight:600;text-decoration:none;gap:6px}
+.more:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
+.wk::before,.sc::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,-300px) var(--my,-300px),#c7a6ff24,transparent 60%);pointer-events:none}
+.hz .head{margin-bottom:22px;padding-right:max(5vw,16px)}
+.hz .hint{color:var(--mute);font-size:14px;margin-top:6px}
+@media(max-width:860px){.hz .pin{padding:64px 0 32px 16px}.hz .head{padding-right:16px}.wk{width:84vw}.harrows{display:none}}
+
+.bflinks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.bfnums{display:flex;flex-wrap:wrap;gap:16px 48px;padding:26px 0;margin-bottom:34px;border-block:1px solid var(--line)}
+.bfnums b{display:block;font:900 clamp(48px,6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.bfnums span{color:var(--mute)}
+.slider{overflow:hidden;margin-inline:calc(-1*max(5vw,16px));padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strack{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.strack.rev{animation-direction:reverse;animation-duration:80s}
+.slider:hover .strack{animation-play-state:paused}
+.strack .pt{flex:none;width:250px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.pt{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#ffffff06;transition:border-color .3s,background .3s,transform .3s}
+.pt:hover{border-color:#f2a7cf88;background:#f2a7cf10;transform:translateY(-3px)}
+.pt b{display:block;font:700 18px/1.2 "Inter Tight",sans-serif}
+@media(max-width:600px){.slider{overflow:hidden;margin-inline:calc(-1*max(5vw,16px));padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strack{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite}
+.strack.rev{animation-direction:reverse;animation-duration:80s}
+.slider:hover .strack{animation-play-state:paused}
+.strack .pt{flex:none;width:250px}
+.pts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.strack .pt{width:200px;padding:12px}.pt b{font-size:16px}}
+.pt .a{display:block;font-size:13.5px;color:var(--pink);margin:4px 0 6px}
+.pt span:last-child{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.sc{position:relative;border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,transform .2s}
+.sc:hover{border-color:#c7a6ff55}
+.sc p{color:var(--mute);margin:0}
+.ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#170d1a;margin-bottom:20px}
+
+.dual{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch}
+.dual .x{display:grid;place-items:center;font:900 clamp(40px,5vw,64px)/1 "Inter Tight",sans-serif}
+.dual .x span{display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25) rotate(90deg)}}
+@media(max-width:900px){.dual{grid-template-columns:minmax(0,1fr)}.dual .x{display:none}}
+
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.qgrid .wide{grid-column:1/-1}
+.qgrid .wide blockquote{font-size:clamp(22px,2.8vw,34px)}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.recs{grid-template-columns:minmax(0,1fr)}}
+.rec{margin:0;display:flex;flex-direction:column;gap:18px}
+.rec .who{display:flex;gap:14px;align-items:center}
+.rec .who i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 17px "Inter Tight",sans-serif;font-style:normal;color:#170d1a;background:var(--grad)}
+.rec .who b{display:block;font:700 17px/1.2 "Inter Tight",sans-serif}.rec .who span{font-size:13.5px;color:var(--mute)}
+.rec blockquote{margin:0;color:var(--ink);font-size:16.5px;line-height:1.6}
+.rec blockquote::before{content:"“";font:900 40px/0 "Inter Tight",sans-serif;vertical-align:-14px;margin-right:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.gtabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:var(--mute);font:600 14.5px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.gtabs button:hover{color:var(--ink);border-color:#c7a6ff66}
+.gtabs button[aria-selected=true]{background:var(--grad);color:#170d1a;border-color:transparent}
+.gtabs button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.gin{animation:gin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gin{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.gteaser{display:flex;align-items:center;gap:40px;padding:28px 34px;border-radius:26px;margin-top:8px}
+.gfan{position:relative;width:300px;height:190px;flex:none}
+.gfan button{position:absolute;top:10px;width:140px;height:170px;padding:0;border:3px solid #ffffff14;border-radius:16px;overflow:hidden;cursor:pointer;background:#111;box-shadow:0 14px 34px #0009;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gfan button img{width:100%;height:100%;object-fit:cover;display:block}
+.gfan button:nth-child(1){left:0;transform:rotate(-12deg)}.gfan button:nth-child(2){left:52px;transform:rotate(-4deg)}.gfan button:nth-child(3){left:104px;transform:rotate(4deg)}.gfan button:nth-child(4){left:156px;transform:rotate(12deg)}
+.gteaser:hover .gfan button:nth-child(1){transform:rotate(-18deg) translate(-18px,-6px)}.gteaser:hover .gfan button:nth-child(2){transform:rotate(-6deg) translateY(-12px)}.gteaser:hover .gfan button:nth-child(3){transform:rotate(6deg) translateY(-12px)}.gteaser:hover .gfan button:nth-child(4){transform:rotate(18deg) translate(18px,-6px)}
+.gfan button:hover{z-index:5}.gfan button:focus-visible{outline:3px solid var(--lav)}
+.gtx b{display:block;font:800 28px "Inter Tight",Inter,sans-serif;margin-bottom:6px}.gtx span{display:block;color:var(--mute);margin-bottom:18px}
+button.pill{cursor:pointer;font-family:inherit;font-size:15px}button.pill:not(.ghost){border:0}
+.gbody{margin-top:26px;scroll-margin-top:100px}.gbody.open{animation:gin .6s cubic-bezier(.2,.8,.2,1) both}.gclose{margin-top:22px}
+@media(max-width:700px){.gteaser{flex-direction:column;align-items:flex-start;gap:20px;padding:22px}.gfan{width:260px;height:170px}.gfan button{width:120px;height:150px}.gfan button:nth-child(2){left:46px}.gfan button:nth-child(3){left:92px}.gfan button:nth-child(4){left:138px}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.gal figure{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#2a1d4a,#3b1d3a 55%,#4a2a22);cursor:zoom-in}
+.gal figure.big{grid-column:span 2;grid-row:span 2}.gal figure.tall{grid-row:span 2}.gal figure.wide{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,#07070bdd);font-weight:600;font-size:14px;opacity:.9;transition:transform .4s,opacity .4s}
+.gal figure:hover figcaption{transform:none;opacity:1}
+.ph ~ figcaption{display:none}
+.gal .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#ffffffb0;font-size:14px;padding:20px}
+.gal .ph b{display:block;font:800 22px "Inter Tight",sans-serif;color:#fff;margin-bottom:4px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal figure.big{grid-column:span 2}}
+.lb{position:fixed;inset:0;z-index:95;background:#07070bf2;display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none}.lb img{max-width:min(1100px,92vw);max-height:80svh;border-radius:16px}.lb p{color:var(--mute);margin-top:12px;text-align:center}
+.lb button{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#ffffff10;color:#fff;font-size:28px;cursor:pointer}
+.q{margin:0;display:flex;flex-direction:column;gap:20px}
+.q blockquote{margin:0;font:600 clamp(21px,2.3vw,28px)/1.3 "Inter Tight",sans-serif}
+.q blockquote::before{content:"“";display:block;font-size:72px;line-height:.6;height:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q figcaption b{display:block}.q figcaption span{color:var(--mute);font-size:14px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:#ffffff1a}
+.steps::after{background:var(--grad);transform-origin:0;transform:scaleX(var(--p,0))}
+.steps li{position:relative;padding-top:34px}
+.steps li::after{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px var(--bg),0 0 18px #f2a7cf88;z-index:1}
+.steps b{display:block;font:700 21px/1.15 "Inter Tight",sans-serif;margin-bottom:6px}
+.steps span{color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before,.steps::after{display:none}}
+
+.bgw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:#ffffff1a}
+.tl .fill{position:absolute;left:7px;top:10px;width:2px;height:calc(100% - 20px);background:linear-gradient(var(--lav),var(--pink),var(--peach));transform-origin:0 0;transform:scaleY(0)}
+.ro{margin-bottom:16px;overflow:visible}
+.ro::after{content:"";position:absolute;left:-34px;top:32px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px var(--bg)}
+.ro .at{font-size:14px;color:var(--pink);font-weight:600;margin-bottom:6px}
+.award{display:inline-flex;align-items:center;gap:10px;margin:8px 0 18px;padding:10px 18px;border-radius:999px;border:1px solid #f2a7cf66;background:#f2a7cf14;font-weight:600;animation:glowp 3s ease-in-out infinite}
+@keyframes glowp{50%{box-shadow:0 0 30px #f2a7cf55}}
+@media(max-width:900px){.bgw{grid-template-columns:minmax(0,1fr)}}
+
+footer .big{font:900 clamp(48px,10vw,150px)/.92 "Inter Tight",sans-serif;letter-spacing:-.05em;margin-bottom:36px}
+.contact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fine{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .fade,.js .hero h1 .c{opacity:1!important;transform:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="loading">
+<div id="pre" aria-hidden="true"><div class="n g" id="pn">0</div><div class="bar" id="pb"></div><div class="t"><span>Israt Eva</span><span>Shopify Ecosystem PR &amp; Partnerships</span></div></div>
+<div class="cur" id="c1"></div><div class="cur2" id="c2"></div>
+<div id="prog"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav>
+  <b>Israt <span class="g">Eva</span></b>
+  <div class="links"><a href="#about">About</a><a href="#apps">Apps</a><a href="#bfcm">BFCM</a><a href="#work">Work</a><a href="#words">Kind words</a><a href="#gallery">Gallery</a><a href="#journey">Journey</a></div>
+  <a class="pill mag" href="#contact">Let's talk</a>
+</nav>
+
+<header class="hero">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="wrap band" style="padding-block:0">
+    <div class="hi fade">Hello, I'm</div>
+    <h1 id="name"><span class="w">Israt</span> <span class="w" data-g="1">Eva</span></h1>
+    <div class="role fade">E-commerce &amp; Shopify Ecosystem PR &amp; Partnerships</div>
+    <div class="sub fade">Connecting <span id="rw" class="g">Shopify apps</span></div>
+    <div class="cta fade"><a class="pill mag" href="#work">Explore my work ↓</a><a class="pill ghost mag" href="https://www.linkedin.com/in/israt-eva/">LinkedIn ↗</a></div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+
+<section class="band" id="about" style="padding-top:20px">
+  <div class="wrap">
+    <div class="pcard rv tilt">
+      <div class="av"><div><img src="assets/avatar.jpg" alt="Israt Eva" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div></div>
+      <div>
+        <h3>Israt <span class="g">Eva</span></h3>
+        <div class="s">Partnership Manager &amp; Sr. Technical Support Engineer @ EFOLI · <b>Ex-QA Engineer</b> · Dhaka, Bangladesh</div>
+        <div class="facts">
+          <div><strong class="g">4.5+ yrs</strong><span>In the Shopify ecosystem</span></div>
+          <div><strong class="g">1000+</strong><span>Shopify apps reached</span></div>
+          <div><strong class="g">300+</strong><span>Partners onboarded</span></div>
+        </div>
+      </div>
+      <div class="rail">
+        <a href="https://www.linkedin.com/in/israt-eva/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://efoli.com/blog/shopify-social-proof-customer-reviews" aria-label="Spotlight on the blog" title="Spotlight on the blog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+        <a href="#contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="band" id="bfcm">
+  <div class="wrap">
+    <div class="eyebrow rv">BFCM 2026 · My first BFCM campaign</div>
+    <h2 class="rv">Black Friday, <span class="g">built together</span></h2>
+    <p class="lede rv" style="margin-bottom:28px">I planned and led our first-ever BFCM campaign from start to finish: every decision, every outreach email, every partner listing. Every partner who joined listed or mentioned us in return.</p>
+    <div class="bflinks rv">
+      <a class="pill mag" href="https://efoli.com/bfcm-offers">BFCM landing page ↗</a>
+      <a class="pill ghost mag" href="https://efoli.com/blog/best-shopify-bfcm-apps">App deals blog ↗</a>
+      <a class="pill ghost mag" href="https://efoli.com/blog/best-shopify-agency-bfcm-deals">Agency deals blog ↗</a>
+      <a class="pill ghost mag" href="https://efoli.com/blog/q4-ecommerce-mistakes-shopify-experts">Q4 experts roundup ↗</a>
+      <a class="pill ghost mag" href="https://lnkd.in/p/ge_G8n6S">Partner shout-out on LinkedIn ↗</a>
+    </div>
+    <div class="bfnums rv"><div><b class="g">1000+</b><span>Shopify apps reached overall</span></div><div><b class="g">300+</b><span>partners onboarded overall</span></div><div><b class="g">22</b><span>experts in the Q4 roundup</span></div></div>
+    <div class="slider rv" aria-label="BFCM 2026 partners"><div class="strack" id="s1"></div></div>
+    <div class="slider rv" aria-hidden="true"><div class="strack rev" id="s2"></div></div>
+  </div>
+</section>
+
+<section class="band" id="apps">
+  <div class="wrap ringwrap">
+    <div>
+      <div class="eyebrow rv">Support</div>
+      <h2 class="rv">Instant support, <span class="g">real reviews</span></h2>
+      <p class="lede rv" style="margin-bottom:12px">For more than four and a half years I've been the first point of contact for international Shopify merchants. I solve issues live in chat or on an instant meeting, fix store designs with HTML and CSS, and turn happy merchants into App Store reviews.</p>
+      <ul class="checks rv">
+        <li>Live chat and instant meetings with merchants around the world</li>
+        <li>Root-cause troubleshooting, app setup and custom styling</li>
+        <li>Merchant reviews earned for the apps I support</li>
+        <li>End-to-end QA testing before every release</li>
+      </ul>
+      <div class="applist rv" id="applist"></div>
+    </div>
+    <div class="scene rv" role="img" aria-label="Spinning ring of the apps I support"><div class="ring" id="ring"></div></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">My edge</div>
+    <h2 class="rv">Three skills, <span class="g">one view</span></h2>
+    <p class="lede rv">Support shows me what merchants need. Partnerships connect them with the apps that do it. Marketing strategy turns both into growth. Doing all three at once means I understand how apps work together, not just what they claim.</p>
+    <div class="dual">
+      <div class="sc rv tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div><h3>Sr. Technical Support Engineer</h3><p>The merchant's point of view: what breaks, what confuses, and what makes them happy enough to leave a review.</p></div>
+      <div class="x" aria-hidden="true"><span class="g">+</span></div>
+      <div class="sc rv tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 12h8M5 8l3 4-3 4M19 8l-3 4 3 4"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></div><h3>Partnership Manager</h3><p>The ecosystem view: which apps do different jobs for the same merchant, and how to grow together.</p></div>
+      <div class="x" aria-hidden="true"><span class="g">+</span></div>
+      <div class="sc rv tilt"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Marketing Strategist</h3><p>The growth view: campaigns, content series, growth plans and go-to-market strategies for Shopify apps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="hz" id="work">
+  <div class="pin">
+    <div class="head"><div>
+      <div class="eyebrow">Selected work</div>
+      <h2>Things I've <span class="g">built</span></h2>
+      <div class="hint">Scroll or swipe sideways to see more →</div>
+    </div>
+    <div class="harrows"><button id="hzp" aria-label="Previous cards">←</button><button id="hzn" aria-label="Next cards">→</button></div>
+    </div>
+    <div class="rail2" id="rail2">
+      <article class="wk">
+        <span class="k g">LinkedIn newsletter · New edition every week</span>
+        <h3>Shopify App Spotlight</h3>
+        <p>An ongoing series: a new Shopify app team every week, three questions, answers in their own words. The stories continue as full guides on the EFOLI blog.</p>
+        <div class="chips"><span>T Lab</span><span>Kudobuzz</span><span>Easy Subscriptions</span><span>ToastiBar</span><span>XFlow</span><span>Transcy</span><span>Dakaas</span></div>
+        <img src="assets/app-spotlight.jpg" alt="Spotlight banner: Turning Sold out into Not yet, with the XFlow team" loading="lazy" width="560" height="315">
+      </article>
+      <article class="wk">
+        <span class="k g">LinkedIn carousel series</span>
+        <h3>The Shopify App Stack Project</h3>
+        <p>One merchant challenge, apps that each solve a part of it. Not "the best app". The right stack. Editions with VIFY (wholesale) and Seguno (holiday sale).</p>
+        <img src="assets/app-stack.jpg" alt="App Stack Project Edition 01 cover: MultiVariants and VIFY Order Printer" loading="lazy" style="max-width:230px">
+      </article>
+      <article class="wk">
+        <span class="k g">Expert roundup · Q4</span>
+        <h3>Shopify experts on Q4 mistakes</h3>
+        <p>Before Black Friday we asked 22 Shopify experts, founders and agency leads for the one Q4 mistake that costs brands the most, and shared their answers with merchants.</p>
+        <a class="more" href="https://efoli.com/blog/q4-ecommerce-mistakes-shopify-experts">Read the roundup ↗</a>
+      </article>
+      <article class="wk">
+        <span class="k g">Agency partnerships</span>
+        <h3>Partnerships with Shopify agencies</h3>
+        <p>I work with new agencies every day: formal two-sided agreements, offers and support for their merchants, app recommendations and shared co-marketing plans that keep both sides growing.</p>
+        <div class="chips"><span>Agreements</span><span>Merchant offers</span><span>Co-marketing</span><span>Agency Spotlight</span></div>
+      </article>
+      <article class="wk">
+        <span class="k g">Marketing strategy</span>
+        <h3>Growth plans for Shopify apps</h3>
+        <p>I build marketing strategies end to end: app growth plans, merchant acquisition, go-to-market for new apps, campaign plans and content series. From research and positioning to channels, partners and what to measure.</p>
+        <div class="chips"><span>Growth planning</span><span>Go-to-market</span><span>Merchant acquisition</span><span>Campaigns</span><span>Content strategy</span><span>Social</span></div>
+      </article>
+      <article class="wk">
+        <span class="k g">Content experiences · My idea</span>
+        <h3>Recipe content idea generation</h3>
+        <p>Show, don't explain: setup "recipes" that show merchants exactly what they can build with an app. The PushBundle Setup Pantry now serves ready recipes like a build-your-own cookie box and a bath and body gift box.</p>
+        <a class="more" href="https://pushbundle.com/setup-pantry">Open the Setup Pantry ↗</a>
+      </article>
+      <article class="wk">
+        <span class="k g">From LinkedIn to the blog</span>
+        <h3>Spotlights become guides</h3>
+        <p>My Kudobuzz interview became a full social proof guide, and the T Lab edition a localization playbook for merchants going global.</p>
+        <a class="more" href="https://efoli.com/blog/shopify-social-proof-customer-reviews">Read the Kudobuzz guide ↗</a>
+      </article>
+      <article class="wk">
+        <span class="k g">Ongoing</span>
+        <h3>Partner co-marketing</h3>
+                <p>Partner pages, listicle placements, backlink and guest blog swaps, social posts and affiliate programs, tracked two-sided so both teams see what each side gave.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="words">
+  <div class="wrap">
+    <div class="eyebrow rv">Kind words</div>
+    <h2 class="rv">What partners <span class="g">say</span></h2>
+    <p class="lede rv">From the app teams I partner with, in their own words.</p>
+    <div class="qgrid">
+      <figure class="sc q rv tilt wide"><blockquote>Israt is the kind of partner every team hopes for: highly professional, disciplined, and genuinely warm. During BFCM, when timelines were tight and details kept moving, she kept communication clear, deadlines realistic, and the energy positive. Any team would be lucky to have Israt.</blockquote><figcaption><b>Linnie Than</b><span>Growth Marketing, Transcy · LinkedIn recommendation</span></figcaption></figure>
+      <figure class="sc q rv tilt"><blockquote>Israt, you are honestly a pure pleasure to work with, and it indeed feels like a friendship. I would be really happy to build and grow together!</blockquote><figcaption><b>Mimi Encheva</b><span>Partnership Manager, Sherpas Design (T Lab)</span></figcaption></figure>
+      <figure class="sc q rv tilt"><blockquote>Working with you is always so smooth, thank you for being so organized and easy to work with.</blockquote><figcaption><b>Milda Gaigalaite</b><span>App partner, by email</span></figcaption></figure>
+      <figure class="sc q rv tilt"><blockquote>Big thanks to Israt Eva… for taking our story from a LinkedIn interview to a complete playbook.</blockquote><figcaption><b>Sherpas Design</b><span>Makers of T Lab, App Spotlight guest</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recs" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">Recommendations</div>
+    <h2 class="rv">What my <span class="g">colleagues say</span></h2>
+    <p class="lede rv">LinkedIn recommendations from the people I work with every day.</p>
+    <div class="recs">
+      <figure class="sc rec rv tilt"><div class="who"><i>AM</i><div><b>Anika Mehnaz</b><span>Content Team Lead, EFOLI</span></div></div><blockquote>Her excellent communication skills, professionalism, and ability to build strong relationships really stood out. Eva's creativity, dedication, and collaborative approach have made working with her a genuinely positive experience.</blockquote></figure>
+      <figure class="sc rec rv tilt"><div class="who"><i>JH</i><div><b>Md. Jahidul Islam Hemel</b><span>Team Lead, SQA &amp; Technical Support, EFOLI</span></div></div><blockquote>Eva is highly skilled at troubleshooting complex issues, particularly within the Shopify ecosystem. What stands out most is her patience, professionalism, and ability to explain technical concepts in a clear and friendly manner.</blockquote></figure>
+      <figure class="sc rec rv tilt"><div class="who"><i>ST</i><div><b>Syeda Rehnoma Tanzom</b><span>Content Writer &amp; Content Marketer, EFOLI</span></div></div><blockquote>She has been an invaluable bridge between partnerships, customer insights, and content. Israt is highly collaborative, proactive, and incredibly easy to work with. She communicates clearly, builds strong relationships, and keeps projects moving smoothly.</blockquote></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">Gallery</div>
+    <h2 class="rv">Beyond <span class="g">work</span></h2>
+    <p class="lede rv">Milestones, people and the places I love to photograph.</p>
+    <div class="gteaser sc rv" id="gteaser">
+      <div class="gfan" id="gfan"></div>
+      <div class="gtx"><b id="gcount"></b><span>Graduation · Nature, captured by me · Me &amp; myself · Colleagues</span>
+      <button class="pill mag" id="gopen" aria-expanded="false" aria-controls="gbody">View gallery <span aria-hidden="true">↓</span></button></div>
+    </div>
+    <div class="gbody" id="gbody" hidden>
+      <div class="gtabs" id="gtabs" role="tablist"></div>
+      <div class="gal" id="gal"></div>
+      <button class="pill ghost gclose" id="gclose">Hide gallery <span aria-hidden="true">↑</span></button>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb" hidden><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></div>
+
+<section class="band" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow rv">Process</div>
+    <h2 class="rv">How I <span class="g">partner</span></h2>
+    <p class="lede rv">I don't stop at a single post or listing. I run the whole partnership for the company's benefit, from first message to long-term relationship.</p>
+    <ol class="steps" id="steps">
+      <li class="rv"><b>Find the fit</b><span>Different job, same merchant. I check the product, ratings, audience and value for both sides first.</span></li>
+      <li class="rv"><b>Open the door</b><span>A short, honest first message with a clear offer, then a call to understand their goals.</span></li>
+      <li class="rv"><b>Build the deal</b><span>Agreements, offers, affiliate terms, listings, backlinks, co-marketing and campaigns, all written down two-sided.</span></li>
+      <li class="rv"><b>Run it end to end</b><span>I handle every step myself: setup, content, launches, team handoffs, tracking and follow-ups.</span></li>
+      <li class="rv"><b>Grow it long term</b><span>Regular check-ins, new joint projects and support, so partners stay partners for years.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="journey" style="padding-top:0">
+  <div class="wrap bgw">
+    <div>
+      <div class="eyebrow rv">Journey</div>
+      <h2 class="rv">Built inside the <span class="g">Shopify ecosystem</span></h2>
+      <p class="lede rv" style="margin-bottom:8px">More than four and a half years across support, QA, partnerships and marketing strategy for Shopify apps, working with merchants, app teams and agencies around the world.</p>
+      <div class="award rv"><span class="g">★</span> Best Performer Recognition · EFOLI</div>
+      <p class="rv" style="color:var(--mute)">BSc in Computer Science &amp; Engineering, Chittagong Independent University.</p>
+      <p class="rv" style="color:var(--mute);margin-top:12px">This is my independent brand. I'm open about my roles at EFOLI and keep the two clear.</p>
+    </div>
+    <div class="tl" id="tl"><div class="fill"></div>
+      <div class="sc ro rv"><div class="at">EFOLI · 2022 to now</div><h3>Partnership Manager</h3><p>Sole Partnership Manager: app collaborations, blog and directory listings, agency partnerships, co-marketing, campaigns and marketing strategy.</p></div>
+      <div class="sc ro rv"><div class="at">EFOLI · 2022 to now</div><h3>Sr. Technical Support Engineer</h3><p>First point of contact for merchants on MultiVariants, PushBundle, DiscountRay, OrderRules, QuotWay and EmbedUp.</p></div>
+      <div class="sc ro rv"><div class="at">KivoSupport · 2025 to now</div><h3>Sr. Technical Support Engineer</h3><p>Support for partner apps including Inkybay Product Personalizer and Love Loyalty.</p></div>
+      <div class="sc ro rv"><div class="at">EFOLI · from 2024</div><h3>QA Engineer</h3><p>End-to-end manual testing of every app: test cases, edge cases, regression and bug reports.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rv">Contact</div>
+    <div class="big rv">Let's build<br>something <span class="g">together.</span></div>
+    <div class="grid" style="margin-bottom:40px">
+      <div class="sc rv tilt"><h3 class="g">Apps</h3><p>Co-marketing, a feature in App Spotlight or the App Stack Project, and agency introductions.</p></div>
+      <div class="sc rv tilt"><h3 class="g">Agencies</h3><p>A spotlight on your agency, app partner introductions and offers for your merchants.</p></div>
+      <div class="sc rv tilt"><h3 class="g">Creators</h3><p>Stories, apps and experts for your content, and collaborations across the ecosystem.</p></div>
+    </div>
+    <div class="contact rv"><a class="pill mag" href="https://www.linkedin.com/in/israt-eva/">Connect on LinkedIn ↗</a><span style="color:var(--mute)">linkedin.com/in/israt-eva</span></div>
+    <div class="fine"><span>© 2026 Israt Eva · E-commerce &amp; Shopify Ecosystem PR &amp; Partnerships</span><span>Independent brand · Partnership Manager &amp; Sr. Technical Support Engineer at EFOLI</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+const partners=["Judge.me","GemPages","Transcy","VIFY","Easy Subscriptions","Sherpas Design","XFlow","Kudobuzz","MakeProSimp","Identixweb","Seguno","Mastroke"];
+const partners2=["Rapid Search","Consentmo","SimiCart","Transtore","Chatty","Zipchat","Outfy","Claspo","SEOWILL","Disco","Zotek","Optinify","Dakaas","Gelo.ai"];
+const BP=[["Judge.me", "Judge.me Reviews"], ["GemPages", "GemPages Page Builder"], ["Sherpas Design", "Smart SEO and T Lab Translate"], ["Transtore", "Transtore Translation"], ["Transcy", "Transcy Translation"], ["Kudobuzz", "Kudobuzz Reviews & UGC"], ["Consentmo", "Consentmo GDPR Compliance"], ["VIFY", "VIFY Order Printer"], ["XFlow", "XFlow Back in Stock"], ["Easy Subscriptions", "Easy Subscriptions"], ["FAD", "FAD Bundles & Gifts"], ["Disco", "Disco Sales Scheduler"], ["SimiCart", "SimiCart Mobile App"], ["MakeProSimp", "ToastiBar, BUYSTRO, Notim, StoreDoctor AI, Feedomix, PehnAI"], ["Identixweb", "iCart, SellMore, Stellar Delivery Date"], ["Zotek", "Zotek Pixel and Zotek COD Form"], ["SEOWILL", "SEOWILL AI SEO & GEO"], ["Gelo.ai", "Pics to Description"], ["Rapid Search", "Rapid Search"], ["Outfy", "Outfy Social Promos"], ["Claspo", "Claspo Popups"], ["Optinify", "Optinify Popups"], ["Accessibility Assistant", "Accessibility Assistant"], ["Chatty", "Chatty AI Sales Agent"], ["Zipchat", "Zipchat AI Agent"]];
+const half=Math.ceil(BP.length/2),pc=a=>[...a,...a].map(([n,x])=>`<div class="pt"><b>${n}</b><span class="a">${x}</span></div>`).join('');
+$('#s1').innerHTML=pc(BP.slice(0,half));$('#s2').innerHTML=pc(BP.slice(half));
+const LG={"mv": "assets/logos/mv.png", "pb": "assets/logos/pb.png", "dr": "assets/logos/dr.png", "or": "assets/logos/or.png", "qw": "assets/logos/qw.png", "eu": "assets/logos/eu.png", "ib": "assets/logos/ib.png", "ll": "assets/logos/ll.png"};
+const apps=[["mv","MultiVariants","Bulk order & B2B"],["pb","PushBundle","Build a box bundles"],["dr","DiscountRay","B2B & volume pricing"],["or","OrderRules","Order limits & delivery dates"],["qw","QuotWay","B2B quote negotiation"],["eu","EmbedUp","Affiliate buy button"],["ib","Inkybay","Product personalizer"],["ll","Love Loyalty","Loyalty & rewards"]];
+const ico=(k,n)=>LG[k]?`<img src="${LG[k]}" alt="${n} logo" width="44" height="44">`:`<i>${n.slice(0,2).toUpperCase()}</i>`;
+const ring=$('#ring'),R=innerWidth<900?220:280;
+ring.innerHTML=apps.map(([i,n,d],k)=>`<div class="app" style="transform:rotateY(${k*45}deg) translateZ(${R}px)">${ico(i,n)}<div><b>${n}</b><br><small>${d}</small></div></div>`).join('');
+$('#applist').innerHTML=apps.map(([i,n])=>`<span>${LG[i]?`<img src="${LG[i]}" alt="" width="24" height="24">`:''}${n}</span>`).join('');
+
+// gallery: photos live in assets/gallery/<category>/ ; list each file here
+const CATS=[["all","All"],["graduation","Graduation"],["nature","Nature, captured by me"],["me","Me & myself"],["colleagues","Colleagues"]];
+const PHOTOS=[["graduation", "01.jpg", "Graduation"], ["graduation", "02.jpg", "CIU Convocation 2025"], ["graduation", "03.jpg", "Graduation"], ["graduation", "04.jpg", "Convocation day with my family"], ["graduation", "05.jpg", "Graduation"], ["graduation", "06.jpg", "Graduation"], ["graduation", "07.jpg", "Proud moment with my parents"], ["nature", "01.jpg", "Moon through the branches"], ["nature", "02.jpg", "Sun behind the clouds"], ["nature", "03.jpg", "Moonlit sky"], ["nature", "04.jpg", "Last light over the sea"], ["nature", "05.jpg", "Open sky, captured by me"], ["me", "01.jpg", "Best Performer recognition"], ["me", "02.jpg", "Saree by the sea"], ["me", "03.jpg", "Sea, sun and rocks"], ["me", "04.jpg", "Recognition day"], ["me", "05.jpg", "By the sea"], ["me", "06.jpg", "Deep in work mode"], ["me", "07.jpg", "My movie-poster moment"], ["me", "08.jpg", "Walking under the moon"], ["me", "09.jpg", "A thank-you from EFOLI"], ["me", "10.jpg", "Quiet night by the water"], ["me", "11.jpg", "Recognition day, Ghibli style"], ["colleagues", "01.jpg", "EFOLI Annual Tour 2026"], ["colleagues", "02.jpg", "Sunset with the squad"], ["colleagues", "03.jpg", "Arm in arm in the tea hills"], ["colleagues", "04.jpg", "eFoli Squad"], ["colleagues", "05.jpg", "Workation by the sea"], ["colleagues", "06.jpg", "Beach day with the team"], ["colleagues", "07.jpg", "The girls on tour"], ["colleagues", "08.jpg", "Eid gifts with the team"], ["colleagues", "09.jpg", "Work never stops, even on an island"], ["colleagues", "10.jpg", "Celebrating our bride-to-be"], ["colleagues", "11.jpg", "Team celebration day"], ["colleagues", "12.jpg", "Every app, one team"], ["colleagues", "13.jpg", "eFoli Squad by the sea"], ["colleagues", "14.jpg", "Boat ride with the team"], ["colleagues", "15.jpg", "Working side by side"], ["colleagues", "16.jpg", "On the rocks together"], ["colleagues", "17.jpg", "Squad goals"], ["colleagues", "18.jpg", "Night out with colleagues"], ["colleagues", "19.jpg", "Dinner with the team"], ["colleagues", "20.jpg", "Annual tour memories"], ["colleagues", "21.jpg", "Our team, Ghibli style"], ["colleagues", "22.jpg", "The party, Ghibli style"], ["colleagues", "23.jpg", "Team bride, Ghibli style"]];
+const lay=["big","","tall","","wide","",""];
+const gsrc=(c,f)=>`assets/gallery/${c}/${f}`;
+const gtabs=$('#gtabs'),gal=$('#gal'),gbody=$('#gbody'),gopen=$('#gopen');
+$('#gcount').textContent=PHOTOS.length+' photos';
+$('#gfan').innerHTML=CATS.slice(1).map(([k,n])=>{const p=PHOTOS.find(x=>x[0]==k);return p?`<button data-k="${k}" aria-label="Open ${n}"><img src="${gsrc(p[0],p[1])}" alt=""></button>`:''}).join('');
+const openGal=(k)=>{gbody.hidden=false;gbody.classList.add('open');gopen.setAttribute('aria-expanded','true');gopen.innerHTML='Gallery open <span aria-hidden="true">↓</span>';showGal(k||'all');gbody.scrollIntoView({behavior:'smooth',block:'start'})};
+const closeGal=()=>{gbody.hidden=true;gbody.classList.remove('open');gopen.setAttribute('aria-expanded','false');gopen.innerHTML='View gallery <span aria-hidden="true">↓</span>';$('#gallery').scrollIntoView({behavior:'smooth'})};
+gopen.addEventListener('click',()=>gbody.hidden?openGal():closeGal());
+$('#gclose').addEventListener('click',closeGal);
+$('#gfan').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openGal(b.dataset.k)});
+gtabs.innerHTML=CATS.map(([k,n],i)=>`<button role="tab" data-k="${k}" aria-selected="${i==0}">${n}</button>`).join('');
+const showGal=k=>{const list=k=='all'?PHOTOS:PHOTOS.filter(p=>p[0]==k);
+ const items=list.length?list:CATS.filter(c=>c[0]!='all'&&(k=='all'||c[0]==k)).map(c=>[c[0],'',c[1]]);
+ gal.innerHTML=items.map(([c,f,cap],i)=>`<figure class="${lay[i%7]} gin" style="animation-delay:${i*.06}s">${f?`<img src="${gsrc(c,f)}" alt="${cap}" loading="lazy">`:`<div class="ph"><div><b>${cap}</b>Photos coming soon</div></div>`}<figcaption>${cap}</figcaption></figure>`).join('');
+ $$('#gtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k))};
+gtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showGal(b.dataset.k)});
+showGal('all');
+const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');
+$('#gal').addEventListener('click',e=>{const f=e.target.closest('figure'),im=f&&f.querySelector('img');if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.alt;lb.hidden=false});
+const closeLb=()=>{lb.hidden=true};$('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+// split the name into letters
+$$('#name .w').forEach((w,wi)=>{const g=w.dataset.g;w.innerHTML=[...w.textContent].map((c,i)=>`<span class="c${g?' g':''}" style="transition-delay:${.06*i+wi*.25}s${g?`;background-position:${i*50}% 0`:''}">${c}</span>`).join('')});
+
+// preloader
+const pre=$('#pre'),pn=$('#pn'),pb=$('#pb');let n=0;
+const go=()=>{document.body.classList.remove('loading');document.body.classList.add('in')};
+if(still){pre.remove();go()}else{
+ const tick=setInterval(()=>{n=Math.min(100,n+1+Math.floor(Math.random()*8));pn.textContent=n;pb.style.width=n+'%';
+  if(n>=100){clearInterval(tick);setTimeout(()=>{pre.classList.add('done');setTimeout(go,300);setTimeout(()=>pre.remove(),1300)},250)}},40)}
+
+// rotating word
+const words=['Shopify apps','agencies','creators','merchants'];let wi=0;const rw=$('#rw');
+if(!still)setInterval(()=>{rw.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;rw.textContent=words[wi];rw.classList.remove('out')},350)},2400);
+
+// pointer: cursor, spotlight, magnetic, tilt
+const c1=$('#c1'),c2=$('#c2');let cx=-100,cy=-100,rx=-100,ry=-100,mx=0,my=0;
+addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+ const t=e.target.closest&&e.target.closest('.sc,.wk');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+if(fine){
+ $$('a,.tilt,.wk').forEach(a=>{a.addEventListener('pointerenter',()=>c2.classList.add('big'));a.addEventListener('pointerleave',()=>c2.classList.remove('big'))});
+ const cl=()=>{rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;c1.style.transform=`translate(${cx}px,${cy}px)`;c2.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(cl)};cl();
+ if(!still){
+  $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+  $$('.tilt').forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg)`});t.addEventListener('pointerleave',()=>t.style.transform='')});
+ }
+}
+
+// reveal + count-up
+const fmt=v=>v.toLocaleString('en-US');
+const count=el=>{const N=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p||'';if(still)return;const t0=performance.now(),d=1800;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**4;el.textContent=p+fmt(Math.round(N*e))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');const b=e.target.querySelector('[data-n]');if(b)count(b);io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+
+// scroll-driven
+const hz=$('.hz'),rail=$('#rail2'),steps=$('#steps'),tl=$('#tl'),prog=$('#prog'),fill=$('#tl .fill');
+const flat=()=>innerWidth<=860||innerHeight<=620;
+const sizeHz=()=>{};
+const hzStep=()=>(rail.querySelector('.wk')?.offsetWidth||400)+22;
+const hzBtns=()=>{$('#hzp').disabled=rail.scrollLeft<8;$('#hzn').disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
+$('#hzp').addEventListener('click',()=>rail.scrollBy({left:-hzStep()}));$('#hzn').addEventListener('click',()=>rail.scrollBy({left:hzStep()}));
+rail.addEventListener('scroll',hzBtns,{passive:true});hzBtns();
+{let d=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a,button'))return;d={x:e.clientX,l:rail.scrollLeft,m:false};});
+addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){d.m=true;rail.classList.add('drag')}if(d.m)rail.scrollLeft=d.l-dx});
+addEventListener('pointerup',()=>{if(d&&d.m){rail.classList.remove('drag');const st=hzStep();rail.scrollTo({left:Math.round(rail.scrollLeft/st)*st,behavior:'smooth'})}d=null});}
+const onScroll=()=>{const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${H>0?y/H:0})`;
+ const sp=(el)=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.25)))};
+ steps.style.setProperty('--p',sp(steps));fill.style.transform=`scaleY(${sp(tl)})`};
+addEventListener('scroll',onScroll,{passive:true});
+const rz=new ResizeObserver(()=>{sizeHz();onScroll()});rz.observe(document.body);
+
+// 3D particle globe that opens into three linked rings as you scroll
+const cv=$('#globe'),ctx=cv.getContext('2d');let W=0,H=0;
+const gs=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+const gro=new ResizeObserver(gs);gro.observe(cv);gs();
+const N=innerWidth<700?800:1600,pts=[],cols=[[199,166,255],[242,167,207],[255,199,158]];
+for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996,k=i%3,a=i*.37,ca=k*2.094;
+ const cxr=Math.cos(ca)*.62,czr=Math.sin(ca)*.62,rr=.48;
+ pts.push({sx:Math.cos(th)*r,sy:y,sz:Math.sin(th)*r,tx:cxr+Math.cos(a)*rr*Math.cos(ca),ty:Math.sin(a)*rr,tz:czr+Math.cos(a)*rr*Math.sin(ca),c:cols[k],ph:i*.7})}
+let ay=0,tmx=0,tmy=0,vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+const draw=t=>{
+ if(vis){ctx.clearRect(0,0,W,H);tmx+=(mx-tmx)*.05;tmy+=(my-tmy)*.05;
+  const m=Math.min(1,scrollY/(innerHeight*.8)),mo=m*m*(3-2*m);
+  if(!still)ay+=.0025;const ry2=ay+tmx*1.4,rx2=.35+tmy*.9+mo*.5;
+  const a=Math.cos(ry2),b=Math.sin(ry2),c=Math.cos(rx2),d=Math.sin(rx2);
+  const S=Math.min(W,H)*(W<900?.4:.38),X=W<900?W/2:W*.7,Y=H*(W<900?.6:.5);
+  for(const p of pts){const br=1+Math.sin(t/700+p.ph)*.02;
+   const x=(p.sx+(p.tx-p.sx)*mo)*br,y=(p.sy+(p.ty-p.sy)*mo)*br,z=(p.sz+(p.tz-p.sz)*mo)*br;
+   const x1=x*a-z*b,z1=x*b+z*a,y1=y*c-z1*d,z2=y*d+z1*c,f=2.6/(2.6+z2),s=Math.max(.6,2*f-.5);
+   ctx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${(.2+.8*(1-(z2+1)/2))*(W<900?.55:1)})`;
+   ctx.fillRect(X+x1*S*f,Y+y1*S*f,s,s)}}
+ if(!still)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
